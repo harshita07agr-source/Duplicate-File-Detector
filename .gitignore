@@ -1,0 +1,23 @@
+# Compiled files
+*.exe
+*.o
+*.obj
+
+# VS Code settings
+.vscode/
+
+# Generated test datasets
+test_100/
+test_500/
+test_1000/
+
+# Temporary files
+*.tmp
+*.log
+
+# Node dependencies
+node_modules/
+
+# Build folders
+build/
+dist/
