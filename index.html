@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duplicate File Detector</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">D</div>
+            <div>
+                <h2>Duplicate Detector</h2>
+                <small>File management system</small>
+            </div>
+        </div>
+
+        <nav>
+            <a class="active" href="#dashboard">▦ Dashboard</a>
+            <a href="#results">▤ Duplicate Files</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            Local scanning engine
+            <small>Private • Runs on your computer</small>
+        </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">FILE MANAGEMENT</p>
+                <h1>Dashboard</h1>
+            </div>
+            <div class="system-status">
+                <span class="status-dot"></span>
+                System ready
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">DUPLICATE FILE DETECTOR</p>
+                <h2>Find duplicate files.<br><span>Recover your storage.</span></h2>
+                <p class="welcome-text">
+                    Scan a folder to identify files with identical content
+                    using size filtering and SHA-256 verification.
+                </p>
+            </div>
+            <div class="welcome-symbol">⌕</div>
+        </section>
+
+        <section class="scan-panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Start a new scan</h2>
+                    <p>Enter the complete folder path you want to scan.</p>
+                </div>
+                <span class="step-label">01 / SCAN</span>
+            </div>
+
+            <div class="path-input">
+                <span>📁</span>
+                <input type="text" id="directoryPath" placeholder="C:\Users\YourName\Documents">
+                <button id="scanButton" onclick="startScan()">Scan folder</button>
+            </div>
+
+            <p class="input-hint">
+                Example: C:\Users\YourName\Desktop\Test Folder
+            </p>
+
+            <div id="scanStatus" class="scan-status">
+                Ready to scan. Enter a folder path to begin.
+            </div>
+
+            <div id="progressContainer" class="progress-container hidden">
+                <div class="progress-bar">
+                    <div id="progressBar"></div>
+                </div>
+                <span id="progressText">Scanning...</span>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon purple">▤</div>
+                <p>Files scanned</p>
+                <h2 id="filesScanned">0</h2>
+                <small>Total files discovered</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">⌕</div>
+                <p>Candidate files</p>
+                <h2 id="candidateFiles">0</h2>
+                <small>After size filtering</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">◈</div>
+                <p>Duplicate groups</p>
+                <h2 id="duplicateGroups">0</h2>
+                <small>Identical file groups</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">◫</div>
+                <p>Recoverable storage</p>
+                <h2 id="storageSaved">0 B</h2>
+                <small>Potential storage savings</small>
+            </div>
+        </section>
+
+        <section class="results-section" id="results">
+            <div class="section-heading">
+                <div>
+                    <h2>Duplicate file groups</h2>
+                    <p>Files verified using full SHA-256 hashes.</p>
+                </div>
+                <span id="groupCount" class="group-count">0 groups</span>
+            </div>
+
+            <div id="resultsContainer" class="results-container">
+                <div class="empty-state">
+                    <div class="empty-icon">⌕</div>
+                    <h3>No scan results yet</h3>
+                    <p>Start a scan to see duplicate files here.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            Duplicate File Detector <span>•</span> Local C++ scanning engine
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
